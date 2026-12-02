@@ -1,0 +1,22 @@
+{
+    "name": "Luther Mwinuka | Full Stack Developer & IT Specialist",
+    "short_name": "Luther Mwinuka",
+    "description": "Portfolio of Luther Mwinuka, a Full Stack Developer and IT Specialist building reliable web applications and digital solutions.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0B1120",
+    "theme_color": "#0B1120",
+    "icons": [
+        {
+            "src": "assets/favicon.png",
+            "sizes": "128x128",
+            "type": "image/png"
+        },
+        {
+            "src": "photo/luther.jpeg",
+            "sizes": "512x512",
+            "type": "image/jpeg",
+            "purpose": "any"
+        }
+    ]
+}

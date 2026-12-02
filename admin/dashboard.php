@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-include_once 'config/database.php';
+include_once '../config/database.php';
 $database = new Database();
 $db = $database->getConnection();
 

@@ -2,7 +2,7 @@
 session_start();
 header('Content-Type: application/json');
 
-include_once 'config/database.php';
+include_once '../config/database.php';
 
 if ($_POST) {
     $database = new Database();

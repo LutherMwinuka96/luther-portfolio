@@ -56,11 +56,14 @@ if ($website !== '') {
 
 require_once __DIR__ . '/../config/database.php';
 
+$ipAddress = substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
+$userAgent = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 65535);
+
+// Rate limiting is best-effort: only enforced when the database is reachable.
 try {
     $database = new Database();
     $db = $database->getConnection();
 
-    $ipAddress = substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
     $rateCheck = $db->prepare('SELECT COUNT(*) FROM contact_messages WHERE ip_address = :ip_address AND created_at >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
     $rateCheck->execute([':ip_address' => $ipAddress]);
     if ((int) $rateCheck->fetchColumn() >= 5) {
@@ -78,13 +81,58 @@ try {
         ':subject' => $subject,
         ':message' => $message,
         ':ip_address' => $ipAddress,
-        ':user_agent' => substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 65535),
+        ':user_agent' => $userAgent,
     ]);
 
     http_response_code(201);
     echo json_encode(['message' => 'Thank you! Your message has been sent.']);
+    exit;
 } catch (Throwable $exception) {
-    error_log('Portfolio contact form error: ' . $exception->getMessage());
+    error_log('Portfolio contact form DB error: ' . $exception->getMessage());
+}
+
+// Fallback for hosts without a database (e.g. Vercel): relay via FormSubmit.co.
+$to = getenv('PORTFOLIO_CONTACT_EMAIL') ?: 'mwinukajunior96@gmail.com';
+
+$ch = curl_init('https://formsubmit.co/ajax/' . $to);
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_TIMEOUT => 15,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
+    CURLOPT_POSTFIELDS => json_encode([
+        'name' => $name,
+        'email' => $email,
+        'subject' => 'Portfolio message: ' . $subject,
+        'message' => $message . "\n\n---\nIP: {$ipAddress}",
+        '_captcha' => 'false',
+        '_template' => 'table',
+    ]),
+]);
+$response = curl_exec($ch);
+$httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+
+if ($response !== false && $httpCode >= 200 && $httpCode < 300) {
+    http_response_code(201);
+    echo json_encode(['message' => 'Thank you! Your message has been sent.']);
+    exit;
+}
+
+// Last resort: PHP mail().
+$body = "Name: {$name}\nEmail: {$email}\nSubject: {$subject}\n\nMessage:\n{$message}\n\n---\nIP: {$ipAddress}\nUser-Agent: {$userAgent}";
+$headers = implode("\r\n", [
+    'From: Portfolio Contact <noreply@luther-portfolio.vercel.app>',
+    'Reply-To: ' . $email,
+    'Content-Type: text/plain; charset=utf-8',
+    'X-Mailer: PHP/' . PHP_VERSION,
+]);
+
+if (@mail($to, 'Portfolio message: ' . $subject, $body, $headers)) {
+    http_response_code(201);
+    echo json_encode(['message' => 'Thank you! Your message has been sent.']);
+} else {
+    error_log('Portfolio contact form delivery failed for ' . $email);
     http_response_code(503);
     echo json_encode(['message' => 'Unable to send your message right now. Please try again later.']);
 }

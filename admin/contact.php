@@ -5,7 +5,7 @@ header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 // Include database configuration
-include_once 'config/database.php';
+include_once '../config/database.php';
 
 // Get posted data
 $data = json_decode(file_get_contents("php://input"));
