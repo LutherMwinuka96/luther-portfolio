@@ -126,19 +126,19 @@ INSERT INTO blog_posts (title, excerpt, content, image_url, category, tags, publ
 
 -- Insert real certificates
 INSERT INTO certificates (title, issuer, issue_date, certificate_url, image_url, credential_id) VALUES
-('A2 English for Developers (Beta)', 'FreeCodeCamp', '2024-01-01', NULL, 'Certificates/A2English For Develop.png', NULL),
-('Introduction to Critical Infrastructure Protection', 'OPSWAT Academy', '2024-01-01', NULL, 'Certificates/introduction_to_cip.png', NULL),
-('C++ Programming', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/C++Programming.pdf', NULL),
-('Data Analyst', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/Data Analyst.pdf', NULL),
-('Data Science Essentials with Python', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/DataScienceEssentialswithPython.pdf', NULL),
-('Introduction to the Modern Database Systems', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/Modern Database System.pdf', NULL),
-('Networking Basics Course', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/Networking.pdf', NULL),
-('Networking Devices & Basic Configuration', 'Cisco Networking Academy', '2023-01-01', NULL, 'Certificates/NetworkingDevicesandBasicConfigUpdate20260828-21-7o2dea.pdf', NULL),
-('Python Essentials 1', 'Cisco Networking Academy', '2023-01-01', NULL, 'Certificates/PythonCertificate.pdf', NULL),
-('Cybercrime', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/Cybercrime.pdf', NULL),
-('Gender Issues', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/gender issues cert.pdf', NULL),
-('Project Management', 'FreeCodeCamp', '2023-01-01', NULL, 'Certificates/project management.pdf', NULL),
-('Generative AI for Beginners', 'Microsoft', '2024-01-01', NULL, 'Certificates/Generative AI For Beginners.pdf', NULL);
+('A2 English for Developers (Beta)', 'FreeCodeCamp', '2024-01-01', NULL, 'certificates/A2English For Develop.png', NULL),
+('Introduction to Critical Infrastructure Protection', 'OPSWAT Academy', '2024-01-01', NULL, 'certificates/introduction_to_cip.png', NULL),
+('C++ Programming', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/C++Programming.pdf', NULL),
+('Data Analyst', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/Data Analyst.pdf', NULL),
+('Data Science Essentials with Python', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/DataScienceEssentialswithPython.pdf', NULL),
+('Introduction to the Modern Database Systems', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/Modern Database System.pdf', NULL),
+('Networking Basics Course', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/Networking.pdf', NULL),
+('Networking Devices & Basic Configuration', 'Cisco Networking Academy', '2023-01-01', NULL, 'certificates/NetworkingDevicesandBasicConfigUpdate20260828-21-7o2dea.pdf', NULL),
+('Python Essentials 1', 'Cisco Networking Academy', '2023-01-01', NULL, 'certificates/PythonCertificate.pdf', NULL),
+('Cybercrime', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/Cybercrime.pdf', NULL),
+('Gender Issues', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/gender issues cert.pdf', NULL),
+('Project Management', 'FreeCodeCamp', '2023-01-01', NULL, 'certificates/project management.pdf', NULL),
+('Generative AI for Beginners', 'Microsoft', '2024-01-01', NULL, 'certificates/Generative AI For Beginners.pdf', NULL);
 
 -- Insert real site settings
 INSERT INTO site_settings (setting_key, setting_value) VALUES
