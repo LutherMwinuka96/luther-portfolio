@@ -193,25 +193,37 @@
         en: ['Full Stack Developer', 'Software Engineer', 'IT Specialist', 'Web Developer', 'IT Support Specialist', 'Network Administrator', 'Problem Solver'],
         sw: ['Msanidi wa Mifumo Kamili', 'Mhandisi wa Programu', 'Mtaalamu wa TEHAMA', 'Mtaalamu wa Wavuti', 'Mtaalamu wa Msaada wa TEHAMA', 'Msimamizi wa Mitandao', 'Mtatua Matatizo']
     };
-    let roleIdx = 0, charIdx = 0, deleting = false;
+    let roleIdx = 0, charIdx = 0, deleting = false, typingStarted = false;
     function typeLoop() {
-        if (!typingEl) return;
-        const list = roles[currentLang] || roles.en;
-        const word = list[roleIdx % list.length];
-        typingEl.textContent = word.slice(0, charIdx);
-        if (!deleting && charIdx === word.length) { deleting = true; setTimeout(typeLoop, 1600); return; }
-        if (deleting && charIdx === 0) {
-            deleting = false; roleIdx = (roleIdx + 1) % list.length;
-            setTimeout(typeLoop, 450); return;
+        try {
+            if (!typingEl) return;
+            const list = roles[currentLang] || roles.en;
+            const word = list[roleIdx % list.length];
+            typingEl.textContent = word.slice(0, charIdx);
+            if (!deleting && charIdx === word.length) { deleting = true; setTimeout(typeLoop, 1600); return; }
+            if (deleting && charIdx === 0) {
+                deleting = false; roleIdx = (roleIdx + 1) % list.length;
+                setTimeout(typeLoop, 450); return;
+            }
+            charIdx += deleting ? -1 : 1;
+            setTimeout(typeLoop, deleting ? 45 : 90);
+        } catch (err) {
+            setTimeout(typeLoop, 600); // recover and keep trying
         }
-        charIdx += deleting ? -1 : 1;
-        setTimeout(typeLoop, deleting ? 45 : 90);
     }
-    typeLoop();
+    function startTyping() {
+        if (typingStarted || !typingEl) return;
+        typingStarted = true;
+        typeLoop();
+    }
+    startTyping();
+    window.addEventListener('load', () => { if (!typingStarted) startTyping(); });
     // Restart typing when language changes
     const origApply = applyLanguage;
     langToggle.addEventListener('click', () => setTimeout(() => {
-        roleIdx = 0; charIdx = 0; deleting = false; typeLoop();
+        roleIdx = 0; charIdx = 0; deleting = false;
+        typingStarted = true;
+        typeLoop();
     }, 30));
 
     /* ---------- Smooth anchor scrolling ---------- */
