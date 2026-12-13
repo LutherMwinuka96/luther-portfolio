@@ -31,6 +31,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css?v=2">
     <link rel="stylesheet" href="css/sections.css?v=2">
+    <!-- Vercel Web Analytics (enable in Vercel Dashboard → Analytics) -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Google Analytics 4 — replace G-XXXXXXXXXX with your Measurement ID -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        var GA_ID = 'G-XXXXXXXXXX';
+        if (GA_ID.indexOf('X') === -1) {
+            gtag('js', new Date());
+            gtag('config', GA_ID);
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+            document.head.appendChild(gaScript);
+        }
+    </script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
