@@ -80,6 +80,25 @@
     --chip-text: #2563EB;
 }
 
+/* ---------- Preloader ---------- */
+.preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg-page);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+}
+.preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-spinner {
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 4px solid var(--border-subtle);
+    border-top-color: var(--accent);
+    animation: preloaderSpin 0.8s linear infinite;
+}
+@keyframes preloaderSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .preloader-spinner { animation: none; border-top-color: var(--accent); }
+}
+
 /* ---------- Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -720,7 +739,17 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
     .hero-portrait { order: -1; margin-bottom: 12px; }
     .hero-tagline, .hero-roles { margin-inline: auto; }
     .hero-actions, .hero-socials { justify-content: center; }
-    .portrait-chip { display: none; }
+    .portrait-chip {
+        display: flex;
+        padding: 9px 13px;
+        font-size: 0.74rem;
+        gap: 8px;
+        border-radius: 14px;
+    }
+    .portrait-chip i { font-size: 0.95rem; }
+    .portrait-chip small { font-size: 0.66rem; }
+    .chip-top { top: -12px; right: -8px; }
+    .chip-bottom { bottom: -12px; left: -8px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -729,7 +758,17 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
     .hero-portrait { order: -1; margin-bottom: 8px; width: min(300px, 70vw); }
     .hero-tagline, .hero-roles { margin-inline: auto; }
     .hero-actions, .hero-socials { justify-content: center; }
-    .portrait-chip { display: none; }
+    .portrait-chip {
+        display: flex;
+        padding: 8px 12px;
+        font-size: 0.7rem;
+        gap: 7px;
+        border-radius: 12px;
+    }
+    .portrait-chip i { font-size: 0.85rem; }
+    .portrait-chip small { font-size: 0.62rem; }
+    .chip-top { top: -10px; right: -6px; }
+    .chip-bottom { bottom: -10px; left: -6px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 

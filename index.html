@@ -46,6 +46,24 @@
     </script>
 </head>
 <body>
+    <div class="preloader" id="preloader" aria-hidden="true"><div class="preloader-spinner"></div></div>
+    <script>
+    (function () {
+        var p = document.getElementById('preloader');
+        document.body.style.overflow = 'hidden';
+        var start = Date.now();
+        function hide() {
+            if (!p || p.classList.contains('done')) return;
+            var wait = Math.max(0, 1400 - (Date.now() - start));
+            setTimeout(function () {
+                p.classList.add('done');
+                document.body.style.overflow = '';
+            }, wait);
+        }
+        window.addEventListener('load', hide);
+        setTimeout(hide, 4000);
+    })();
+    </script>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Header -->
