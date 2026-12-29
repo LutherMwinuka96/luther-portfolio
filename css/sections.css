@@ -998,7 +998,7 @@ section[id]:not(.hero).anim-in.in-view {
 /* ---------- Print ---------- */
 @media print {
     .site-header, .mobile-nav, .nav-overlay, .preloader, .scroll-progress,
-    .back-to-top, .hero-actions, .hero-socials, .project-toolbar, .project-actions,
+    .hero-actions, .hero-socials, .project-toolbar, .project-actions,
     .btn, .copy-btn, .chat-widget, footer, .skip-link { display: none !important; }
     body { background: #fff; color: #111; }
     .card, .project-card, .skill-card, .faq-item { box-shadow: none; border: 1px solid #ddd; background: #fff; }

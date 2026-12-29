@@ -100,20 +100,17 @@
         }
     });
 
-    /* ---------- Header state, scroll progress, back-to-top ---------- */
+    /* ---------- Header state & scroll progress ---------- */
     const header = $('#siteHeader');
     const progressBar = $('#scrollProgress');
-    const backToTop = $('#backToTop');
     function onScroll() {
         const y = window.scrollY;
         header?.classList.toggle('scrolled', y > 24);
         const max = document.documentElement.scrollHeight - innerHeight;
         progressBar?.style.setProperty('--scroll-progress', `${max > 0 ? (y / max) * 100 : 0}%`);
-        backToTop?.classList.toggle('visible', y > 600);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
 
     /* ---------- Active nav highlighting ---------- */
     const navLinks = $$('.main-nav a, .mobile-nav a');
