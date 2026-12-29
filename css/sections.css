@@ -1006,3 +1006,59 @@ section[id]:not(.hero).anim-in.in-view {
     .reveal, .reveal.anim { opacity: 1 !important; transform: none !important; }
     main section[id]:not(.hero) { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- Certificates — modern upgrade ---------- */
+.cert-card {
+    position: relative;
+    background: color-mix(in srgb, var(--bg-card-solid) 70%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    cursor: pointer;
+}
+.cert-card::after {
+    content: '';
+    position: absolute; top: 0; left: -80%;
+    width: 55%; height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.14), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.7s var(--ease);
+    pointer-events: none;
+}
+.cert-card:hover::after { left: 130%; }
+.cert-card:hover {
+    transform: translateY(-8px) scale(1.015);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(59, 130, 246, 0.15), 0 16px 48px rgba(59, 130, 246, 0.14);
+}
+.cert-media {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+}
+.cert-media .pdf-badge {
+    width: 84px; height: 84px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(239,68,68,0.14), rgba(59,130,246,0.14));
+    border: 1px solid rgba(239,68,68,0.25);
+    transition: transform 0.4s var(--ease);
+}
+.cert-card:hover .pdf-badge { transform: scale(1.12) rotate(-4deg); }
+.cert-media .pdf-badge i {
+    font-size: 2.1rem;
+    background: linear-gradient(135deg, #EF4444, #F97316);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.cert-media .preview-hint {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    background: var(--gradient-accent);
+    color: #fff;
+    font-weight: 600;
+}
+.cert-card:hover .preview-hint { opacity: 1; transform: none; }
+.cert-body h3 { transition: color 0.3s var(--ease); }
+.cert-card:hover .cert-body h3 { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+    .cert-card::after, .cert-media .pdf-badge, .cert-media .preview-hint { transition: none; }
+}
