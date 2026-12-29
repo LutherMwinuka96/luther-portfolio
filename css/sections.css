@@ -934,3 +934,75 @@ section[id]:not(.hero).anim-in.in-view {
     .blob { animation: none; }
     .chip, .social-btn, .filter-btn, .icon-wrap { transition: none; }
 }
+
+/* ---------- FAQ ---------- */
+.faq-list { max-width: 780px; display: flex; flex-direction: column; gap: 14px; }
+.faq-item {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.faq-item[open] { border-color: rgba(59, 130, 246, 0.4); box-shadow: var(--shadow-sm); }
+.faq-item summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 24px;
+    font-weight: 600; font-size: 0.98rem;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary i {
+    color: var(--accent); font-size: 0.85rem;
+    transition: transform 0.3s var(--ease);
+    flex-shrink: 0;
+}
+.faq-item[open] summary i { transform: rotate(180deg); }
+.faq-item p {
+    padding: 0 24px 22px;
+    color: var(--text-muted);
+    font-size: 0.92rem; line-height: 1.7;
+}
+
+/* ---------- GitHub stats ---------- */
+.github-stats {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 20px;
+}
+.github-stat {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-subtle);
+    border-radius: 99px;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--text);
+}
+.github-stat i { color: var(--accent); }
+
+/* ---------- Copy email button ---------- */
+.copy-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: 8px; padding: 4px 10px;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--accent);
+    background: var(--chip-bg, rgba(59,130,246,0.1));
+    border: 1px solid var(--border-subtle);
+    border-radius: 99px; cursor: pointer;
+    transition: background-color 0.25s, transform 0.25s, color 0.25s;
+    vertical-align: middle;
+}
+.copy-btn:hover { transform: translateY(-1px); }
+.copy-btn.copied { color: #10B981; border-color: rgba(16,185,129,0.4); }
+
+/* ---------- Print ---------- */
+@media print {
+    .site-header, .mobile-nav, .nav-overlay, .preloader, .scroll-progress,
+    .back-to-top, .hero-actions, .hero-socials, .project-toolbar, .project-actions,
+    .btn, .copy-btn, .chat-widget, footer, .skip-link { display: none !important; }
+    body { background: #fff; color: #111; }
+    .card, .project-card, .skill-card, .faq-item { box-shadow: none; border: 1px solid #ddd; background: #fff; }
+    section { padding: 24px 0; }
+    .reveal, .reveal.anim { opacity: 1 !important; transform: none !important; }
+    main section[id]:not(.hero) { opacity: 1 !important; transform: none !important; }
+}

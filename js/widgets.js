@@ -117,9 +117,35 @@
         });
     }
 
+    /* ---------- Copy email ---------- */
+    const copyBtn = $('#copyEmail');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const email = 'mwinukajunior96@gmail.com';
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch (err) {
+                const ta = document.createElement('textarea');
+                ta.value = email;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            const label = copyBtn.querySelector('.copy-label');
+            copyBtn.classList.add('copied');
+            if (label) label.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                if (label) label.textContent = 'Copy';
+            }, 2000);
+        });
+    }
+
     /* ---------- GitHub widget ---------- */
     const githubGrid = $('#githubGrid');
     const githubStatus = $('#githubStatus');
+    const githubStats = $('#githubStats');
     if (githubGrid) {
         const LANG_COLORS = {
             JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', PHP: '#4F5D95',
@@ -153,5 +179,19 @@
                     githubStatus.innerHTML = '<i class="fab fa-github"></i>GitHub repositories are unavailable right now. Visit my GitHub profile directly.';
                 }
             });
+
+        if (githubStats) {
+            Promise.all([
+                fetch('https://api.github.com/users/LutherMwinuka96').then(r => r.ok ? r.json() : null).catch(() => null),
+                fetch('https://api.github.com/users/LutherMwinuka96/repos?per_page=100&type=public').then(r => r.ok ? r.json() : []).catch(() => [])
+            ]).then(([user, allRepos]) => {
+                if (!user) return;
+                const stars = Array.isArray(allRepos) ? allRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0) : 0;
+                githubStats.innerHTML = `
+                    <span class="github-stat"><i class="fas fa-code-branch"></i>${user.public_repos} public repos</span>
+                    <span class="github-stat"><i class="fas fa-star"></i>${stars} stars</span>
+                    <span class="github-stat"><i class="fas fa-users"></i>${user.followers} followers</span>`;
+            });
+        }
     }
 })();
