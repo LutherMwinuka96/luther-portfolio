@@ -29,8 +29,8 @@
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="assets/fontawesome/all.min.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/main.css?v=9">
-    <link rel="stylesheet" href="css/sections.css?v=9">
+    <link rel="stylesheet" href="css/main.css?v=10">
+    <link rel="stylesheet" href="css/sections.css?v=10">
     <!-- Vercel Web Analytics (enable in Vercel Dashboard → Analytics) -->
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- Google Analytics 4 — replace G-XXXXXXXXXX with your Measurement ID -->
@@ -860,12 +860,14 @@
         <!-- FAQ -->
         <section id="faq">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="eyebrow">FAQ</span>
-                    <h2 class="section-title">Frequently Asked Questions</h2>
-                    <p class="section-sub">Quick answers about working with me.</p>
-                </div>
-                <div class="faq-list reveal">
+                <div class="faq-grid">
+                    <div class="faq-intro reveal">
+                        <span class="eyebrow">FAQ</span>
+                        <h2 class="section-title">Frequently Asked Questions</h2>
+                        <p class="section-sub">Quick answers about working with me. Can't find what you're looking for? Reach out — I usually reply within 24 hours.</p>
+                        <a href="#contact" class="btn btn-ghost btn-sm"><i class="fas fa-paper-plane"></i> Ask a question</a>
+                    </div>
+                    <div class="faq-list reveal">
                     <details class="faq-item">
                         <summary>What services do you offer?<i class="fas fa-chevron-down"></i></summary>
                         <p>Full-stack web development (PHP, JavaScript, Python), REST APIs, database design, IT support, networking, and AI-powered applications. I also take on monitoring systems and internal tools for organizations.</p>
@@ -886,6 +888,7 @@
                         <summary>Do you provide ongoing maintenance?<i class="fas fa-chevron-down"></i></summary>
                         <p>Yes. I offer maintenance and support packages for hosting, bug fixes, security updates, and small feature additions after launch.</p>
                     </details>
+                    </div>
                 </div>
             </div>
         </section>

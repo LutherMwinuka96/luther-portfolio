@@ -809,6 +809,8 @@ section[id]:not(.hero).anim-in.in-view {
     .skills-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
     .cert-grid { grid-template-columns: repeat(3, 1fr); }
     .contact-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .faq-intro { position: static; }
     .accomplishments ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 1020px) {
@@ -944,7 +946,16 @@ section[id]:not(.hero).anim-in.in-view {
 }
 
 /* ---------- FAQ ---------- */
-.faq-list { max-width: 780px; display: flex; flex-direction: column; gap: 14px; }
+.faq-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+}
+.faq-intro { position: sticky; top: calc(var(--header-h) + 24px); }
+.faq-intro .section-title { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.faq-intro .section-sub { margin-bottom: 22px; }
+.faq-list { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
 .faq-item {
     background: var(--bg-card-solid);
     border: 1px solid var(--border-subtle);
