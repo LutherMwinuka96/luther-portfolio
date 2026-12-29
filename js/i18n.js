@@ -221,7 +221,7 @@
             'Code should be readable and easy to extend.': 'Msimbo unapaswa kusomeka na kuwa rahisi kupanuliwa.',
             'Technology serves people — always.': 'Teknolojia huwahudumia watu — daima.',
             'Quick Facts': 'Habari Muhimu',
-            'Iringa, Tanzania — open to remote work': 'Iringa, Tanzania — inapatikana kazi ya mbali',
+            'Dar es Salaam, Tanzania — open to remote work': 'Dar es Salaam, Tanzania — inapatikana kazi ya mbali',
             '3 professional IT roles across health, government & NGOs': 'Nafasi 3 za TEHAMA katika afya, serikali na NGOs',
             'Full-stack, APIs, databases, AI & IT infrastructure': 'Mifumo kamili, APIs, hifadhidata, AI na miundombinu ya TEHAMA',
             '20+ certificates & completed trainings': 'Vyeti 20+ na mafunzo yaliyokamilika',
@@ -309,8 +309,8 @@
             'Full-stack web development (PHP, JavaScript, Python), REST APIs, database design, IT support, networking, and AI-powered applications. I also take on monitoring systems and internal tools for organizations.':
                 'Utengenezaji wa wavuti wa mifumo kamili (PHP, JavaScript, Python), REST APIs, ubunifu wa hifadhidata, msaada wa TEHAMA, mitandao, na programu za AI. Pia huchukua mifumo ya ufuatiliaji na zana za ndani kwa mashirika.',
             'Do you work remotely?': 'Je, hufanya kazi kwa mbali?',
-            "Yes — I work remotely with clients and teams anywhere. I'm based in Iringa, Tanzania (UTC+3) and flexible with overlapping hours for international collaboration.":
-                'Ndiyo — hufanya kazi kwa mbali na wateja na timu popote. Niko Iringa, Tanzania (UTC+3) na nina flexibility ya masaa yanayolingana kwa ushirikiano wa kimataifa.',
+            "Yes — I work remotely with clients and teams anywhere. I'm based in Dar es Salaam, Tanzania (UTC+3) and flexible with overlapping hours for international collaboration.":
+                'Ndiyo — hufanya kazi kwa mbali na wateja na timu popote. Niko Dar es Salaam, Tanzania (UTC+3) na nina flexibility ya masaa yanayolingana kwa ushirikiano wa kimataifa.',
             'What is your typical project timeline?': 'Muda wa kawaida wa mradi ni upi?',
             "It depends on scope. Small websites take 1–3 weeks, full-stack applications 4–12 weeks. I share a clear milestone plan before starting so you always know what's next.":
                 'Inategemea wigo. Tovuti ndogo huchukua wiki 1–3, programu za mifumo kamili wiki 4–12. Nashiriki mpango wazi wa hatua kabla ya kuanza ili ujue kila kinachofuata.',
