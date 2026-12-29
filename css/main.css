@@ -42,7 +42,7 @@
     --radius-md: 16px;
     --radius-lg: 24px;
     --header-h: 74px;
-    --font: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+    --font: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
     --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
 }
 
@@ -380,9 +380,18 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero::before {
     content: '';
-    position: absolute; inset: 0;
-    background: var(--gradient-hero);
+    position: absolute; inset: 0; z-index: 0;
+    background:
+        radial-gradient(ellipse 55% 45% at 78% 22%, rgba(59, 130, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 88% 70%, rgba(139, 92, 246, 0.13), transparent 65%),
+        var(--gradient-hero);
+    background-size: 100% 100%, 100% 100%, 200% 200%;
+    animation: heroGlow 16s ease-in-out infinite alternate;
     pointer-events: none;
+}
+@keyframes heroGlow {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 0% 0%, 0% 0%, 100% 100%; }
 }
 .hero::after {
     content: '';
@@ -468,6 +477,19 @@ button { font-family: inherit; cursor: pointer; }
     color: var(--accent);
     font-weight: 600;
 }
+.hero-stats {
+    display: flex; gap: clamp(20px, 4vw, 44px);
+    margin-top: 30px; padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+}
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat strong {
+    font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-stat span { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
 .hero-roles .caret {
     display: inline-block;
     width: 2px; height: 1.1em;
@@ -627,6 +649,7 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
 .reveal.anim.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
     .reveal, .reveal.anim { opacity: 1; transform: none; transition: none; }
+    .hero::before { animation: none; }
     .portrait-chip, .availability .dot, .hero-roles .caret, .scroll-hint .mouse::after { animation: none; }
     html { scroll-behavior: auto; }
 }
