@@ -80,6 +80,16 @@
     --chip-text: #2563EB;
 }
 
+/* ---------- Skip link ---------- */
+.skip-link {
+    position: fixed; top: -60px; left: 16px; z-index: 10000;
+    background: var(--accent); color: #fff;
+    padding: 10px 18px; border-radius: 8px;
+    font-weight: 600; font-size: 0.85rem;
+    transition: top 0.25s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
 /* ---------- Preloader ---------- */
 .preloader {
     position: fixed; inset: 0; z-index: 9999;
