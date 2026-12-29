@@ -362,6 +362,12 @@ button { font-family: inherit; cursor: pointer; }
     padding: calc(var(--header-h) + 48px) 0 72px;
     overflow: hidden;
 }
+.hero-photo {
+    position: absolute; inset: 0; z-index: 0;
+    background: url('../backgrounds/9.jpg') center / cover no-repeat;
+    opacity: 0.22;
+    filter: saturate(0.9) brightness(0.9);
+}
 .hero-canvas {
     position: absolute; inset: 0; z-index: 0;
     width: 100%; height: 100%;
