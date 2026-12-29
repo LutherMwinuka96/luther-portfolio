@@ -1075,6 +1075,43 @@ section[id]:not(.hero).anim-in.in-view {
     main section[id]:not(.hero) { opacity: 1 !important; transform: none !important; }
 }
 
+/* ---------- Per-section ambient orbs ---------- */
+main section[id]:not(#home) {
+    position: relative;
+    overflow: hidden;
+}
+main section[id]:not(#home)::before {
+    content: '';
+    position: absolute;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+    animation: orbDrift 26s ease-in-out infinite alternate;
+}
+main section .container { position: relative; z-index: 1; }
+@keyframes orbDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -30px) scale(1.12); }
+    100% { transform: translate(-30px, 25px) scale(0.95); }
+}
+#about::before        { top: -120px; right: -80px;  background: radial-gradient(circle, #3B82F6, transparent 70%); animation-duration: 26s; }
+#skills::before       { bottom: -140px; left: -100px; background: radial-gradient(circle, #8B5CF6, transparent 70%); animation-duration: 32s; animation-delay: -8s; }
+#services::before     { top: -100px; left: 30%;      background: radial-gradient(circle, #06B6D4, transparent 70%); animation-duration: 28s; animation-delay: -4s; }
+#experience::before   { top: 20%; right: -120px;     background: radial-gradient(circle, #6366F1, transparent 70%); animation-duration: 34s; animation-delay: -12s; }
+#education::before    { bottom: -120px; right: 15%;  background: radial-gradient(circle, #3B82F6, transparent 70%); animation-duration: 30s; animation-delay: -6s; }
+#projects::before     { top: -140px; right: -60px;   background: radial-gradient(circle, #8B5CF6, transparent 70%); animation-duration: 24s; animation-delay: -2s; }
+#blog::before         { bottom: -100px; left: -80px; background: radial-gradient(circle, #06B6D4, transparent 70%); animation-duration: 36s; animation-delay: -10s; }
+#certificates::before { top: 15%; left: -100px;     background: radial-gradient(circle, #3B82F6, transparent 70%); animation-duration: 29s; animation-delay: -14s; }
+#accomplishments::before { top: -110px; left: 20%;   background: radial-gradient(circle, #8B5CF6, transparent 70%); animation-duration: 31s; animation-delay: -7s; }
+#faq::before          { bottom: -130px; right: -70px; background: radial-gradient(circle, #6366F1, transparent 70%); animation-duration: 27s; animation-delay: -3s; }
+#contact::before      { top: -120px; right: 25%;     background: radial-gradient(circle, #06B6D4, transparent 70%); animation-duration: 33s; animation-delay: -9s; }
+@media (prefers-reduced-motion: reduce) {
+    main section[id]:not(#home)::before { animation: none; }
+}
+
 /* ---------- Tech marquee ---------- */
 .tech-marquee {
     overflow: hidden;
