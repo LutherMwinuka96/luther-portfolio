@@ -558,24 +558,6 @@ button { font-family: inherit; cursor: pointer; }
     filter: blur(30px);
     z-index: -1;
 }
-.portrait-ring {
-    position: absolute;
-    inset: -34px;
-    pointer-events: none;
-    z-index: 2;
-}
-.portrait-ring svg {
-    width: 100%; height: 100%;
-    animation: ringSpin 22s linear infinite;
-}
-.portrait-ring text {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    fill: var(--text-muted);
-    text-transform: uppercase;
-}
-@keyframes ringSpin { to { transform: rotate(360deg); } }
 .portrait-chip {
     position: absolute;
     display: flex; align-items: center; gap: 10px;
@@ -592,6 +574,8 @@ button { font-family: inherit; cursor: pointer; }
 .portrait-chip small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.72rem; }
 .chip-top { top: -22px; right: -14px; }
 .chip-bottom { bottom: -22px; left: -14px; animation-delay: 2.4s; }
+.chip-mid-left { top: 32%; left: -46px; animation-delay: 1.2s; }
+.chip-mid-right { top: 32%; right: -46px; animation-delay: 3.6s; }
 @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
@@ -668,7 +652,7 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
 @media (prefers-reduced-motion: reduce) {
     .reveal, .reveal.anim { opacity: 1; transform: none; transition: none; }
     .hero::before { animation: none; }
-    .portrait-chip, .portrait-ring svg, .availability .dot, .hero-roles .caret, .scroll-hint .mouse::after { animation: none; }
+    .portrait-chip, .availability .dot, .hero-roles .caret, .scroll-hint .mouse::after { animation: none; }
     html { scroll-behavior: auto; }
 }
 
@@ -794,6 +778,7 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
     .portrait-chip small { font-size: 0.62rem; }
     .chip-top { top: -10px; right: -6px; }
     .chip-bottom { bottom: -10px; left: -6px; }
+    .chip-mid-left, .chip-mid-right { display: none; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
