@@ -187,8 +187,8 @@
     /* ---------- Hero typing effect ---------- */
     const typingEl = $('#typing');
     const roles = {
-        en: ['Full Stack Developer', 'Software Engineer', 'IT Specialist', 'Web Developer', 'IT Support Specialist', 'Network Administrator', 'Problem Solver'],
-        sw: ['Msanidi wa Mifumo Kamili', 'Mhandisi wa Programu', 'Mtaalamu wa TEHAMA', 'Mtaalamu wa Wavuti', 'Mtaalamu wa Msaada wa TEHAMA', 'Msimamizi wa Mitandao', 'Mtatua Matatizo']
+        en: ['Full Stack Developer', 'IT Specialist', 'Software & Systems Developer', 'Web Developer', 'REST API Developer', 'Problem Solver'],
+        sw: ['Msanidi wa Mifumo Kamili', 'Mtaalamu wa TEHAMA', 'Mhandisi wa Programu na Mifumo', 'Mtaalamu wa Wavuti', 'Mhandisi wa REST API', 'Mtatua Matatizo']
     };
     let roleIdx = 0, charIdx = 0, deleting = false, typingStarted = false;
     function typeLoop() {

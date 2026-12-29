@@ -444,6 +444,13 @@ button { font-family: inherit; cursor: pointer; }
     100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
 }
 
+.hero-greeting {
+    font-size: clamp(1rem, 2.4vw, 1.35rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+}
 .hero-name {
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 700;
