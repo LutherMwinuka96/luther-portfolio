@@ -207,11 +207,9 @@ button { font-family: inherit; cursor: pointer; }
     white-space: nowrap;
 }
 .brand img {
-    width: 36px; height: 36px; border-radius: 10px;
-    object-fit: contain;
+    width: 34px; height: 34px; border-radius: 10px;
+    object-fit: cover;
     border: 1px solid var(--border-strong);
-    background: var(--bg-card-solid);
-    padding: 2px;
 }
 .brand span em { font-style: normal; color: var(--accent); }
 
