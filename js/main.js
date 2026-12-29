@@ -184,6 +184,32 @@
         window.addEventListener('resize', showVisible, { passive: true });
     }, 1500);
 
+    /* ---------- Hero stats count-up ---------- */
+    const statNums = $$('.hero-stat strong');
+    if (statNums.length && 'IntersectionObserver' in window && !reducedMotion) {
+        const statObs = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                statObs.unobserve(en.target);
+                const el = en.target;
+                const raw = el.textContent.trim();
+                const match = raw.match(/(\d+)/);
+                if (!match) return;
+                const target = parseInt(match[1], 10);
+                const suffix = raw.replace(match[0], '');
+                const dur = 1400;
+                const start = performance.now();
+                (function step(now) {
+                    const p = Math.min((now - start) / dur, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = Math.round(target * eased) + suffix;
+                    if (p < 1) requestAnimationFrame(step);
+                })(start);
+            });
+        }, { threshold: 0.6 });
+        statNums.forEach(el => statObs.observe(el));
+    }
+
     /* ---------- Hero typing effect ---------- */
     const typingEl = $('#typing');
     const roles = {

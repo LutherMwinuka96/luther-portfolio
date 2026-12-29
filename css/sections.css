@@ -1075,6 +1075,52 @@ section[id]:not(.hero).anim-in.in-view {
     main section[id]:not(.hero) { opacity: 1 !important; transform: none !important; }
 }
 
+/* ---------- Tech marquee ---------- */
+.tech-marquee {
+    overflow: hidden;
+    padding: 26px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-alt);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+    display: flex; align-items: center; gap: 34px;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+.marquee-track span {
+    font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;
+    color: var(--text-muted); text-transform: uppercase; white-space: nowrap;
+    transition: color 0.3s;
+}
+.marquee-track span:hover { color: var(--accent); }
+.marquee-track i { color: var(--accent); font-size: 0.5rem; opacity: 0.6; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* ---------- Reveal variants ---------- */
+.reveal-left.anim { transform: translateX(-40px); }
+.reveal-right.anim { transform: translateX(40px); }
+.reveal-scale.anim { transform: scale(0.92); }
+.reveal-left.anim.is-visible,
+.reveal-right.anim.is-visible,
+.reveal-scale.anim.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Animated section-alt background ---------- */
+.section-alt {
+    background:
+        radial-gradient(ellipse 60% 50% at 85% 0%, rgba(59, 130, 246, 0.05), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 100%, rgba(139, 92, 246, 0.05), transparent 60%),
+        var(--bg-alt);
+    background-size: 100% 100%, 100% 100%, auto;
+}
+
+/* ---------- Project card tilt ---------- */
+.project-card { transform-style: preserve-3d; }
+.project-card:hover { transform: translateY(-8px) perspective(800px) rotateX(2deg); }
+
 /* ---------- Certificates — modern upgrade ---------- */
 .cert-card {
     position: relative;
