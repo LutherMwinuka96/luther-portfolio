@@ -29,8 +29,8 @@
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="assets/fontawesome/all.min.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/main.css?v=7">
-    <link rel="stylesheet" href="css/sections.css?v=7">
+    <link rel="stylesheet" href="css/main.css?v=8">
+    <link rel="stylesheet" href="css/sections.css?v=8">
     <!-- Vercel Web Analytics (enable in Vercel Dashboard → Analytics) -->
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- Google Analytics 4 — replace G-XXXXXXXXXX with your Measurement ID -->
@@ -165,21 +165,13 @@
     <main>
         <!-- Hero -->
         <section class="hero" id="home">
-            <div class="hero-slideshow" aria-hidden="true">
-                <img src="backgrounds/1.jpg" alt="" class="slide slide-1" loading="eager">
-                <img src="backgrounds/2.jpg" alt="" class="slide slide-2" loading="lazy">
-                <img src="backgrounds/3.jpg" alt="" class="slide slide-3" loading="lazy">
-                <img src="backgrounds/4.jpg" alt="" class="slide slide-4" loading="lazy">
-                <img src="backgrounds/5.jpg" alt="" class="slide slide-5" loading="lazy">
-                <img src="backgrounds/6.jpg" alt="" class="slide slide-6" loading="lazy">
-                <img src="backgrounds/7.jpg" alt="" class="slide slide-7" loading="lazy">
-                <img src="backgrounds/8.jpg" alt="" class="slide slide-8" loading="lazy">
-            </div>
+            <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
             <div class="hero-blobs" aria-hidden="true">
                 <span class="blob blob-a"></span>
                 <span class="blob blob-b"></span>
                 <span class="blob blob-c"></span>
             </div>
+            <div class="hero-shade" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div class="hero-content">
                     <div class="availability reveal"><span class="dot"></span> Available for opportunities</div>
@@ -1051,3 +1043,5 @@
     <script src="js/widgets.js?v=3"></script>
 </body>
 </html>
+hero-bg.js?v=1"></script>
+    <script src="js/

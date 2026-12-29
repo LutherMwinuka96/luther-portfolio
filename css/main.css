@@ -358,9 +358,18 @@ button { font-family: inherit; cursor: pointer; }
     position: relative;
     min-height: 100svh;
     display: flex; align-items: center;
+    background: linear-gradient(160deg, #050A18 0%, #0A1230 48%, #0B1120 100%);
     padding: calc(var(--header-h) + 48px) 0 72px;
-    background: var(--bg-hero);
     overflow: hidden;
+}
+.hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+}
+.hero-shade {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(90deg, rgba(5, 10, 24, 0.72) 0%, rgba(5, 10, 24, 0.35) 42%, transparent 68%);
+    pointer-events: none;
 }
 .hero::before {
     content: '';
@@ -380,36 +389,6 @@ button { font-family: inherit; cursor: pointer; }
     pointer-events: none;
 }
 
-.hero-slideshow {
-    position: absolute; inset: 0; z-index: 0; overflow: hidden;
-}
-.hero-slideshow img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transform: scale(1.06);
-    animation: slideFade 48s infinite;
-}
-.hero-slideshow img.slide-2 { animation-delay: 6s; }
-.hero-slideshow img.slide-3 { animation-delay: 12s; }
-.hero-slideshow img.slide-4 { animation-delay: 18s; }
-.hero-slideshow img.slide-5 { animation-delay: 24s; }
-.hero-slideshow img.slide-6 { animation-delay: 30s; }
-.hero-slideshow img.slide-7 { animation-delay: 36s; }
-.hero-slideshow img.slide-8 { animation-delay: 42s; }
-@keyframes slideFade {
-    0% { opacity: 0; transform: scale(1.08); }
-    4% { opacity: 0.55; transform: scale(1.04); }
-    8% { opacity: 0.55; transform: scale(1); }
-    25% { opacity: 0.55; }
-    29%, 100% { opacity: 0; transform: scale(1.02); }
-}
-.hero-slideshow::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(6, 11, 22, 0.38), rgba(6, 11, 22, 0.6));
-}
 .hero::before { z-index: 0; }
 .hero::after { z-index: 0; }
 
@@ -777,7 +756,7 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
     section { padding: clamp(56px, 14vw, 80px) 0; }
     .hero { padding: calc(var(--header-h) + 28px) 0 48px; min-height: auto; }
     .hero-name { font-size: clamp(2rem, 10vw, 2.8rem); }
-    .hero-slideshow img { animation-duration: 60s; }
+    .hero-shade { background: linear-gradient(180deg, rgba(5, 10, 24, 0.55) 0%, transparent 45%); }
     .section-head { margin-bottom: 34px; }
     .eyebrow { font-size: 0.72rem; }
 }
