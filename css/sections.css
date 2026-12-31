@@ -953,6 +953,7 @@ section[id]:not(.hero).anim-in.in-view {
     .projects-grid .project-card:first-child { grid-column: span 2; }
 }
 @media (max-width: 640px) {
+    .skills-grid { grid-template-columns: 1fr; }
     .skills-grid .skill-card:nth-child(1),
     .skills-grid .skill-card:nth-child(4),
     .projects-grid .project-card:first-child { grid-column: auto; }
