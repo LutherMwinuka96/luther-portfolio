@@ -860,8 +860,11 @@ section[id]:not(.hero).anim-in.in-view {
     .skills-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
     .cert-grid { grid-template-columns: repeat(3, 1fr); }
     .contact-grid { grid-template-columns: 1fr; }
-    .faq-grid { grid-template-columns: 1fr; }
-    .faq-intro { position: static; }
+    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .faq-intro { position: static; text-align: center; }
+    .faq-intro .section-sub { margin-inline: auto; }
+    .faq-intro .btn { margin-top: 6px; }
+    .faq-list { max-width: 100%; }
     .accomplishments ul { grid-template-columns: 1fr; }
     .faq-item summary { padding: 16px 18px; font-size: 0.92rem; }
     .faq-item p { padding: 0 18px 18px; font-size: 0.88rem; }
