@@ -92,15 +92,36 @@ section[id]:not(.hero).anim-in.in-view {
     gap: clamp(36px, 5vw, 64px);
     align-items: start;
 }
-.about-text { max-width: 640px; }
-.about-text .lead { font-size: 1.15rem; color: var(--text-main); font-weight: 600; line-height: 1.55; margin-bottom: 20px; }
-.about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 0.98rem; line-height: 1.75; }
+.about-text { max-width: 680px; }
+.about-text .lead {
+    font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+    color: var(--text-main);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 26px;
+    padding-left: 20px;
+    border-left: 3px solid var(--accent);
+}
+.about-text p { color: var(--text-muted); margin-bottom: 18px; font-size: 1.02rem; line-height: 1.85; }
 .about-text p strong { color: var(--text-main); }
+.about-text p:nth-of-type(2)::first-letter {
+    font-size: 2.8em;
+    float: left;
+    line-height: 0.85;
+    padding: 6px 12px 0 0;
+    font-weight: 800;
+    color: var(--accent);
+}
 .about-side { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--header-h) + 24px); }
 .about-pillars {
     display: grid; grid-template-columns: 1fr; gap: 12px;
 }
-.about-facts { padding: 24px 26px; }
+.about-facts { padding: 24px 26px; position: relative; overflow: hidden; }
+.about-facts::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
 .about-facts h4 {
     font-size: 0.95rem; font-weight: 700; margin-bottom: 16px;
     display: flex; align-items: center; gap: 10px;
@@ -125,7 +146,18 @@ section[id]:not(.hero).anim-in.in-view {
     border-color: var(--accent);
     box-shadow: var(--shadow-sm);
 }
-.pillar i { color: var(--accent-2); font-size: 1.2rem; margin-bottom: 10px; display: block; }
+.pillar i {
+    color: var(--accent-2);
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; margin-inline: auto;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.14));
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.3s var(--ease);
+}
+.pillar:hover i { transform: scale(1.1) rotate(-6deg); }
 .pillar h4 { font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
 .pillar p { font-size: 0.76rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
 
