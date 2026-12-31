@@ -772,14 +772,14 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
         align-items: center;
         justify-content: center;
         text-align: center;
-        width: 148px;
-        padding: 8px 12px;
-        font-size: 0.7rem;
-        gap: 7px;
+        width: 122px;
+        padding: 8px 10px;
+        font-size: 0.68rem;
+        gap: 6px;
         border-radius: 12px;
     }
-    .portrait-chip i { font-size: 0.85rem; }
-    .portrait-chip small { font-size: 0.62rem; }
+    .portrait-chip i { font-size: 0.8rem; }
+    .portrait-chip small { display: none; }
     .chip-top { top: -10px; right: -6px; }
     .chip-bottom { bottom: -10px; left: -6px; }
     .chip-mid-left { top: -10px; left: -6px; }
@@ -788,8 +788,7 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
 }
 
 @media (max-width: 400px) {
-    .portrait-chip small { display: none; }
-    .portrait-chip { padding: 8px 10px; }
+    .portrait-chip { width: 108px; padding: 7px 8px; font-size: 0.62rem; }
 }
 
 @media (max-width: 640px) {
