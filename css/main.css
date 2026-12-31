@@ -769,6 +769,10 @@ section { padding: clamp(76px, 9vw, 120px) 0; position: relative; }
     .hero-actions, .hero-socials { justify-content: center; }
     .portrait-chip {
         display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 148px;
         padding: 8px 12px;
         font-size: 0.7rem;
         gap: 7px;
