@@ -334,7 +334,7 @@ button { font-family: inherit; cursor: pointer; }
     position: fixed; top: 0; right: 0; bottom: 0;
     z-index: 1060;
     width: min(320px, 84vw);
-    padding: 96px 30px 30px;
+    display: flex; flex-direction: column;
     background: var(--bg-elevated);
     border-left: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-lg);
@@ -343,11 +343,32 @@ button { font-family: inherit; cursor: pointer; }
     overflow-y: auto;
 }
 .mobile-nav.open { transform: translateX(0); }
-.mobile-nav ul { display: flex; flex-direction: column; gap: 4px; }
+.mobile-nav-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky; top: 0;
+    background: var(--bg-elevated);
+    z-index: 1;
+}
+.mobile-nav-head .brand { font-size: 1rem; }
+.mobile-nav-close {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--glass-bg);
+    color: var(--text-main);
+    font-size: 1.5rem; line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s var(--ease);
+}
+.mobile-nav-close:hover { background: var(--chip-bg); transform: rotate(90deg); }
+.mobile-nav ul { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 30px; }
 .mobile-nav a {
-    display: block; padding: 13px 16px;
+    display: block; padding: 14px 16px;
     border-radius: var(--radius-sm);
-    font-weight: 500; color: var(--text-muted);
+    font-weight: 500; font-size: 1.02rem; color: var(--text-muted);
     transition: background-color 0.2s, color 0.2s;
 }
 .mobile-nav a:hover, .mobile-nav a.active {

@@ -90,6 +90,8 @@
     }
     menuBtn.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
     navOverlay.addEventListener('click', () => setMenu(false));
+    const navClose = $('#mobileNavClose');
+    if (navClose) navClose.addEventListener('click', () => setMenu(false));
     $$('.mobile-nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
